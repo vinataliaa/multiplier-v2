@@ -1,5 +1,19 @@
 'use strict';
 
+const topicIcons = {
+  checklist: '\uf28b',
+  network: '\uf2ee',
+  gear: '\uf3e5',
+  heart: '\uf417',
+  idea: '\uf46b',
+  people: '\uf4d0',
+  personCheck: '\uf4d6',
+  tools: '\uf5db',
+  recycle: '\uf64f',
+  mentor: '\uf67a',
+  leaf: '\uf90c'
+};
+
 const programmes = {
   'move-with-purpose': {
     title: 'Move with Purpose',
@@ -10,23 +24,23 @@ const programmes = {
     deck: 'A sample Queen Bee programme for logistics SMEs, with a preview of the participant registration flow.',
     overview: 'In this example, a logistics industry leader shares how it engages its workforce, reduces waste and puts its capabilities to work for the community.',
     topics: [
-      'Peer learning on workforce development and inclusive hiring',
-      'A learning visit focused on reducing waste in warehouse operations',
-      'An action plan to try one new practice in your business'
+      { icon: 'people', title: 'Workforce development', description: 'Peer learning on workforce development and inclusive hiring.' },
+      { icon: 'recycle', title: 'Warehouse waste', description: 'A learning visit focused on reducing waste in warehouse operations.' },
+      { icon: 'checklist', title: 'Action planning', description: 'An action plan to try one new practice in your business.' }
     ]
   },
   'build-with-purpose': {
     title: 'Build with Purpose',
-    sector: 'Built Environment Edition',
+    sector: 'Built Environment Edition · 2026',
     status: 'Past programme',
     image: 'programmes/build-cohort.webp',
     imageAlt: 'Build with Purpose participants and speakers at NVPC',
     deck: 'Built environment companies shared how they support their people, contribute to communities and make their operations more sustainable.',
     overview: 'NVPC brought together sector leaders and SMEs for three sessions. The series explored how companies can apply Corporate Purpose across their operations and use their industry networks to help others do the same.',
     topics: [
-      'Securing a sustainable talent pipeline and building fair workplace practices',
-      'Building communities beyond structures through volunteering and sustained partnerships',
-      'Greening skylines through more sustainable practices in the built environment'
+      { icon: 'personCheck', title: 'Talent and fair employment', description: 'Securing a sustainable talent pipeline and building fair workplace practices.' },
+      { icon: 'heart', title: 'Community partnerships', description: 'Building communities beyond structures through volunteering and sustained partnerships.' },
+      { icon: 'leaf', title: 'Greener places', description: 'Greening skylines through more sustainable practices in the built environment.' }
     ],
     video: {
       title: 'From 2016 to 2026, 10 Years of Company of Good',
@@ -58,35 +72,45 @@ const programmes = {
       {
         title: 'People session recap',
         description: 'Read CPG Facilities Management’s takeaways on developing people and leaders in facilities management.',
-        url: 'https://www.linkedin.com/posts/cpg-facilities-management-pte-ltd_cpgfm-facilitiesmanagement-builtwithpurpose-activity-7500473792880840704-GrcJ',
-        action: 'Read the recap'
+        image: 'programmes/build-session.webp',
+        imageAlt: 'Participants and a speaker at the Build with Purpose People session',
+        links: [
+          { label: 'Read the recap', url: 'https://www.linkedin.com/posts/cpg-facilities-management-pte-ltd_cpgfm-facilitiesmanagement-builtwithpurpose-activity-7500473792880840704-GrcJ' }
+        ]
       },
       {
         title: 'Making inclusive places',
         description: 'See how Lendlease uses its expertise in sustainable spaces to support communities.',
-        url: 'https://www.thecompanyofgood.sg/stories/making-inclusive-places-and-creating-thriving-communities',
-        action: 'Read the story'
+        image: 'resources/lendlease.webp',
+        imageAlt: 'Photo from the Company of Good feature on Lendlease',
+        links: [
+          { label: 'Read the story', url: 'https://www.thecompanyofgood.sg/stories/making-inclusive-places-and-creating-thriving-communities' }
+        ]
       },
       {
         title: 'Fair employment practices',
         description: 'Explore practical guidance for employers from TAFEP, a programme contributor.',
-        url: 'https://www.tal.sg/tafep',
-        action: 'Explore TAFEP guidance'
+        image: 'resources/tafep-guidelines.webp',
+        imageAlt: 'Tripartite Guidelines on Fair Employment Practices cover',
+        documentPreview: true,
+        links: [
+          { label: 'Explore the guidelines', url: 'https://www.tal.sg/tafep/getting-started/fair/tripartite-guidelines' }
+        ]
       }
     ]
   },
   'grow-with-purpose': {
     title: 'Grow with Purpose',
-    sector: 'Wholesale & Retail Edition',
+    sector: 'Wholesale & Retail Edition · 2025',
     status: 'Past programme',
     image: 'programmes/grow-uniqlo.webp',
     imageAlt: 'A UNIQLO Singapore speaker presenting to the Grow with Purpose cohort',
     deck: 'Wholesale and retail SMEs learned from industry peers about weaving Corporate Purpose into everyday business decisions.',
     overview: 'Through peer learning and mentorship, wholesale and retail businesses explored how purpose can inform the way they support employees, source products and contribute to society. By Invite Only took part in the programme as it continued developing its own purpose-led practices.',
     topics: [
-      'Developing people and supporting an inclusive workforce',
-      'Making operations and supply chains more sustainable',
-      'Using social innovation to respond to community needs'
+      { icon: 'people', title: 'Inclusive workforce', description: 'Developing people and supporting an inclusive workforce.' },
+      { icon: 'network', title: 'Sustainable supply chains', description: 'Making operations and supply chains more sustainable.' },
+      { icon: 'idea', title: 'Social innovation', description: 'Using social innovation to respond to community needs.' }
     ],
     video: {
       title: 'A Culture Built on People',
@@ -113,29 +137,37 @@ const programmes = {
       {
         title: 'Wholesale & Retail cohort',
         description: 'See the partners and topics covered in NVPC’s FY2025/26 annual report.',
-        url: 'https://nvpc.org.sg/wp-content/uploads/2026/09/NVPC_Annual-Report-FY2526.pdf#page=26',
-        action: 'Read the annual report'
+        image: 'resources/grow-report.webp',
+        imageAlt: 'Cover and Wholesale and Retail programme page from NVPC’s FY2025/26 annual report',
+        documentPreview: true,
+        links: [
+          { label: 'Programme section', url: 'https://nvpc.org.sg/wp-content/uploads/2026/09/NVPC_Annual-Report-FY2526.pdf#page=26' },
+          { label: 'Full annual report', url: 'https://nvpc.org.sg/wp-content/uploads/2026/09/NVPC_Annual-Report-FY2526.pdf' }
+        ]
       },
       {
         title: 'A participant in practice',
         description: 'Read about By Invite Only’s approach in NVPC’s programme coverage.',
-        url: 'https://nvpc.org.sg/newsroom/2025-1heart-conferment/',
-        action: 'Read NVPC’s coverage'
+        image: 'programmes/grow-uniqlo.webp',
+        imageAlt: 'A peer-learning session during Grow with Purpose',
+        links: [
+          { label: 'Read NVPC’s coverage', url: 'https://nvpc.org.sg/newsroom/2025-1heart-conferment/' }
+        ]
       }
     ]
   },
   'scale-with-purpose': {
     title: 'Scale with Purpose',
-    sector: 'Sustainable Manufacturing',
+    sector: 'Sustainable Manufacturing · 2024',
     status: 'Past programme',
     image: 'scale.webp',
     imageAlt: 'Scale with Purpose participants during a learning visit to HP Singapore',
     deck: 'NVPC and HP Singapore helped manufacturing SMEs take practical steps towards more sustainable operations.',
     overview: 'Eight SMEs received structured mentoring and capability building from HP. With support from HP staff, they turned ideas into proofs of concept that could help advance sustainable manufacturing in their businesses.',
     topics: [
-      'Learning from HP’s sustainable manufacturing practices',
-      'Building capability through structured coaching and mentorship',
-      'Developing proofs of concept to apply in participants’ own operations'
+      { icon: 'gear', title: 'Manufacturing practices', description: 'Learning from HP’s sustainable manufacturing practices.' },
+      { icon: 'mentor', title: 'Coaching and mentorship', description: 'Building capability through structured coaching and mentorship.' },
+      { icon: 'tools', title: 'Proofs of concept', description: 'Developing proofs of concept to apply in participants’ own operations.' }
     ],
     video: {
       title: 'Scale with Purpose Highlights',
@@ -162,14 +194,119 @@ const programmes = {
       {
         title: 'Programme factsheet',
         description: 'Read the original Company of Good programme overview.',
-        url: 'https://www.linkedin.com/posts/companyofgood_hp-scale-with-purpose-fact-sheet-activity-7221438962219855872-TsG9',
-        action: 'Read the factsheet'
+        image: 'resources/scale-factsheet.webp',
+        imageAlt: 'Two-page Scale with Purpose programme factsheet',
+        documentPreview: true,
+        links: [
+          { label: 'Read the factsheet', url: 'https://www.linkedin.com/posts/companyofgood_hp-scale-with-purpose-fact-sheet-activity-7221438962219855872-TsG9' }
+        ]
       },
       {
         title: 'NVPC programme recap',
         description: 'Read how NVPC and HP Singapore supported SMEs through structured mentorship.',
-        url: 'https://nvpc.org.sg/newsroom/city-of-good-summit-2025/',
-        action: 'Read NVPC’s recap'
+        image: 'programmes/scale-workshop.webp',
+        imageAlt: 'Presentation during a Scale with Purpose programme session',
+        links: [
+          { label: 'Read NVPC’s recap', url: 'https://nvpc.org.sg/newsroom/city-of-good-summit-2025/' }
+        ]
+      }
+    ]
+  },
+  'grow-with-purpose-food-and-beverage': {
+    title: 'Grow with Purpose',
+    sector: 'Food & Beverage Edition · 2024',
+    status: 'Past programme',
+    image: 'programmes/grow-fb-workshop.webp',
+    imageAlt: 'The Grow with Purpose Food & Beverage cohort at an inclusive employment session',
+    deck: 'F&B businesses learned from their peers about putting Corporate Purpose into practice.',
+    overview: 'The Food & Beverage edition combined structured learning and mentorship. Participants explored how to hire more inclusively, support their communities and improve how they manage waste.',
+    topics: [
+      { icon: 'people', title: 'Inclusive employment', description: 'Explore hiring practices that create opportunities for people who face barriers to employment.' },
+      { icon: 'heart', title: 'Community contributions', description: 'Find ways to use food, skills and business networks to support local communities.' },
+      { icon: 'recycle', title: 'Waste management', description: 'Identify practical improvements to reduce waste in food and beverage operations.' }
+    ],
+    photoDescription: 'The Food & Beverage cohort during the programme and at graduation. Photos from NVPC’s FY2024/25 annual report.',
+    photos: [
+      {
+        image: 'programmes/grow-fb-workshop.webp',
+        alt: 'Grow with Purpose Food & Beverage participants at an inclusive employment session',
+        caption: 'The Food & Beverage cohort takes part in a session on inclusive employment.'
+      },
+      {
+        image: 'programmes/grow-fb-graduation.webp',
+        alt: 'A Grow with Purpose Food & Beverage participant sharing at graduation',
+        caption: 'Participants share their progress at the Grow with Purpose graduation ceremony.'
+      }
+    ],
+    resources: [
+      {
+        title: 'Food & Beverage cohort',
+        description: 'Read about the Queen Bee programme and what businesses put into practice in NVPC’s FY2024/25 annual report.',
+        image: 'resources/grow-fb-report.webp',
+        imageAlt: 'Cover and Queen Bee programme page from NVPC’s FY2024/25 annual report',
+        documentPreview: true,
+        links: [
+          { label: 'Programme section', url: 'https://nvpc.org.sg/wp-content/uploads/2026/01/NVPC-AR2425.pdf#page=15' },
+          { label: 'Full annual report', url: 'https://nvpc.org.sg/wp-content/uploads/2026/01/NVPC-AR2425.pdf' }
+        ]
+      },
+      {
+        title: 'Grow with Purpose in practice',
+        description: 'Read about Appetite for Good and how it strengthened its practices after taking part in the 2024 programme.',
+        image: 'programmes/grow-fb-graduation.webp',
+        imageAlt: 'The Grow with Purpose Food & Beverage graduation ceremony',
+        links: [
+          { label: 'Read NVPC’s coverage', url: 'https://nvpc.org.sg/newsroom/2025-company-of-good-conferment/' }
+        ]
+      }
+    ]
+  },
+  'purpose-for-growth': {
+    title: 'Purpose for Growth',
+    sector: 'SME Cohort · 2023',
+    status: 'Past programme',
+    image: 'programmes/purpose-growth-cohort.webp',
+    imageAlt: 'Group photo of the inaugural Purpose for Growth cohort',
+    deck: 'The inaugural cohort helped SMEs define their Corporate Purpose and turn it into practical commitments.',
+    overview: 'Sixteen SMEs took part in structured learning and mentorship to integrate Corporate Purpose into their business strategies. The cohort began in June 2023 and completed the programme in February 2024.',
+    topics: [
+      { icon: 'idea', title: 'Define Corporate Purpose', description: 'Articulate how the business can contribute to society and the environment through its core operations.' },
+      { icon: 'mentor', title: 'Learn through mentorship', description: 'Draw on structured learning and guidance from mentors to connect purpose with business decisions.' },
+      { icon: 'checklist', title: 'Plan for impact', description: 'Identify practical initiatives that use the business’s strengths to contribute to one or more impact areas.' }
+    ],
+    photoDescription: 'Photos by NVPC, published in the Singapore EDB graduation announcement.',
+    photos: [
+      {
+        image: 'programmes/purpose-growth-cohort.webp',
+        alt: 'Group photo of Purpose for Growth participants and partners',
+        caption: 'Participants and partners from the inaugural Purpose for Growth cohort.'
+      },
+      {
+        image: 'programmes/purpose-growth-panel.webp',
+        alt: 'Four speakers at a Purpose for Growth panel discussion',
+        caption: 'A Purpose for Growth panel discussion, pictured in the graduation announcement.'
+      }
+    ],
+    resources: [
+      {
+        title: 'Purpose for Growth cohort',
+        description: 'Read NVPC’s account of how the inaugural cohort integrated purpose into its business strategies.',
+        image: 'resources/purpose-growth-report.webp',
+        imageAlt: 'Cover and Purpose for Growth page from NVPC’s FY2023/24 annual report',
+        documentPreview: true,
+        links: [
+          { label: 'Programme section', url: 'https://nvpc.org.sg/wp-content/uploads/2026/01/NVPC-Annual-Report-FY23-24.pdf#page=28' },
+          { label: 'Full annual report', url: 'https://nvpc.org.sg/wp-content/uploads/2026/01/NVPC-Annual-Report-FY23-24.pdf' }
+        ]
+      },
+      {
+        title: 'Inaugural cohort recap',
+        description: 'Read the graduation announcement and learn what the SMEs committed to take forward.',
+        image: 'programmes/purpose-growth-cohort.webp',
+        imageAlt: 'Purpose for Growth cohort group photo',
+        links: [
+          { label: 'Read the announcement', url: 'https://www.edb.gov.sg/en/news-and-insights/inaugural-batch-of-smes-commit-to-corporate-purpose' }
+        ]
       }
     ]
   }
@@ -197,6 +334,27 @@ const fullscreenPhoto = document.querySelector('#expand-photo');
 let currentProgramme = null;
 let photos = [];
 let photoIndex = 0;
+
+const partnerSlides = [...document.querySelectorAll('#partner-slides .partner-feature')];
+let partnerIndex = 0;
+
+function showPartner(index) {
+  partnerIndex = (index + partnerSlides.length) % partnerSlides.length;
+  for (const [slideIndex, slide] of partnerSlides.entries()) {
+    slide.hidden = slideIndex !== partnerIndex;
+  }
+  document.querySelector('#partner-position').textContent =
+    (partnerIndex + 1) + ' of ' + partnerSlides.length;
+  document.querySelector('#active-partner-name').textContent =
+    ', ' + partnerSlides[partnerIndex].querySelector('h3').textContent;
+}
+
+document.querySelector('#previous-partner').addEventListener('click', () => showPartner(partnerIndex - 1));
+document.querySelector('#next-partner').addEventListener('click', () => showPartner(partnerIndex + 1));
+if (partnerSlides.length > 1) {
+  showPartner(0);
+  document.querySelector('#partner-controls').hidden = false;
+}
 
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
@@ -252,6 +410,16 @@ function element(tag, text, className) {
 function setImage(image, file, alt) {
   image.src = 'assets/' + file;
   image.alt = alt;
+}
+
+function topicItem(topic) {
+  const li = element('li', '', 'topic-item');
+  const icon = element('span', topicIcons[topic.icon], 'topic-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  const copy = element('div', '', 'topic-copy');
+  copy.append(element('h3', topic.title), element('p', topic.description));
+  li.append(icon, copy);
+  return li;
 }
 
 function demoForm(dialog) {
@@ -395,9 +563,22 @@ function renderResources(resources = []) {
   list.replaceChildren();
   for (const resource of resources) {
     const card = element('article', '', 'resource-card');
-    const link = element('a', resource.action, 'text-link');
-    link.href = resource.url;
-    card.append(element('h3', resource.title), element('p', resource.description), link);
+    const preview = element('div', '', 'resource-preview');
+    preview.classList.toggle('document-preview', Boolean(resource.documentPreview));
+    const image = document.createElement('img');
+    image.loading = 'lazy';
+    setImage(image, resource.image, resource.imageAlt);
+    preview.append(image);
+
+    const copy = element('div', '', 'resource-copy');
+    const actions = element('div', '', 'resource-actions');
+    for (const action of resource.links) {
+      const link = element('a', action.label, 'button coral');
+      link.href = action.url;
+      actions.append(link);
+    }
+    copy.append(element('h3', resource.title), element('p', resource.description), actions);
+    card.append(preview, copy);
     list.append(card);
   }
 }
@@ -432,7 +613,7 @@ function setProgrammeAside(programme, ongoing) {
 function showProgramme(slug) {
   const programme = programmes[slug];
   const ongoing = programme.status === 'Ongoing';
-  document.title = programme.title + ' | Company of Good';
+  document.title = programme.title + ' · ' + programme.sector + ' | Company of Good';
   document.querySelector('#breadcrumb-name').textContent = programme.title;
   document.querySelector('#detail-sector').textContent = programme.sector;
   detailTitle.textContent = programme.title;
@@ -446,7 +627,7 @@ function showProgramme(slug) {
   status.textContent = programme.status;
   status.classList.toggle('ongoing', ongoing);
   document.querySelector('#detail-topics').replaceChildren(
-    ...programme.topics.map((topic) => element('li', topic))
+    ...programme.topics.map(topicItem)
   );
 
   renderVideo(programme.video);
