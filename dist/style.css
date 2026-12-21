@@ -91,8 +91,8 @@ section[id], #programmes { scroll-margin-top: 82px; }
 }
 .button.navy { background: var(--navy); color: white; }
 .button.navy:hover { background: var(--blue); }
-.button.coral { background: #ba496b; color: var(--white); }
-.button.coral:hover { background: #a63e5e; }
+.button.coral { background: #F16577; color: var(--white); }
+.button.coral:hover { border-color: currentColor; }
 .button.light-outline { color: white; border-color: white; background: transparent; }
 .button.light-outline:hover { color: var(--deep); background: var(--pale); border-color: var(--pale); }
 .button.small { min-height: 41px; padding: 8px 13px; font-size: .92rem; }
